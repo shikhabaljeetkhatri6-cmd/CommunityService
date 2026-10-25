@@ -23,12 +23,18 @@ export const VolunteerDashboard = () => {
   const filteredTickets = helpRequests.filter((t) => {
     const matchesStatus = statusFilter === 'all' || t.status === statusFilter;
     const matchesTopic = topicFilter === 'all' || t.topic === topicFilter;
+    const ticketId = String(t.id || t.req_id || '').toLowerCase();
+    const studentName = String(t.studentName || t.student_name || '').toLowerCase();
+    const subject = String(t.subject || '').toLowerCase();
+    const rollNo = String(t.rollNo || t.roll_no || '').toLowerCase();
+    const q = searchQuery.trim().toLowerCase();
+
     const matchesSearch =
-      searchQuery.trim() === '' ||
-      t.id.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      t.studentName.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      t.subject.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      t.rollNo.toLowerCase().includes(searchQuery.toLowerCase());
+      q === '' ||
+      ticketId.includes(q) ||
+      studentName.includes(q) ||
+      subject.includes(q) ||
+      rollNo.includes(q);
 
     return matchesStatus && matchesTopic && matchesSearch;
   });
@@ -182,13 +188,13 @@ export const VolunteerDashboard = () => {
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 dark:border-slate-800 pb-3">
               <div className="flex items-center gap-2">
                 <span className="font-mono font-bold text-sm text-brand-600 dark:text-brand-400">
-                  {t.id}
+                  {t.id || t.req_id}
                 </span>
                 <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
                   {t.topic}
                 </span>
                 <span className="text-[11px] text-slate-400">
-                  Submitted {new Date(t.createdAt).toLocaleDateString()}
+                  Submitted {new Date(t.createdAt || t.created_at || Date.now()).toLocaleDateString()}
                 </span>
               </div>
 
@@ -197,7 +203,7 @@ export const VolunteerDashboard = () => {
                 <span className="text-slate-400 text-[11px]">Update Status:</span>
                 <select
                   value={t.status}
-                  onChange={(e) => updateTicketStatus(t.id, e.target.value)}
+                  onChange={(e) => updateTicketStatus(t.id || t.req_id, e.target.value)}
                   className={`px-3 py-1 rounded-xl text-xs font-bold border ${
                     t.status === 'Resolved'
                       ? 'bg-emerald-100 text-emerald-800 border-emerald-300 dark:bg-emerald-950/60 dark:text-emerald-300'
@@ -216,11 +222,11 @@ export const VolunteerDashboard = () => {
             {/* Student Info and Query Details */}
             <div className="space-y-2">
               <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-slate-500 dark:text-slate-400 text-[11px]">
-                <span>Student: <strong className="text-slate-800 dark:text-slate-200">{t.studentName}</strong></span>
+                <span>Student: <strong className="text-slate-800 dark:text-slate-200">{t.studentName || t.student_name || 'Student'}</strong></span>
                 <span>•</span>
-                <span>Roll No: <strong className="text-slate-800 dark:text-slate-200">{t.rollNo}</strong></span>
+                <span>Roll No: <strong className="text-slate-800 dark:text-slate-200">{t.rollNo || t.roll_no || 'Pending'}</strong></span>
                 <span>•</span>
-                <span>Course: <strong className="text-slate-800 dark:text-slate-200">{t.course}</strong></span>
+                <span>Course: <strong className="text-slate-800 dark:text-slate-200">{t.course || '1st Year'}</strong></span>
               </div>
 
               <h3 className="font-heading font-bold text-sm sm:text-base text-slate-900 dark:text-white">

@@ -54,23 +54,18 @@ export const Navbar = () => {
         <div className="flex items-center justify-between h-16">
           
           {/* Logo & Brand Identity */}
-          <Link to="/" onClick={handleNavClick} className="flex items-center gap-2.5 group">
-            <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-brand-700 via-brand-600 to-accent-cyan p-0.5 shadow-md shadow-brand-500/25 group-hover:scale-105 transition-transform">
+          <Link to="/" onClick={handleNavClick} className="flex items-center gap-3 group shrink-0">
+            <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-brand-700 via-brand-600 to-accent-cyan p-0.5 shadow-md shadow-brand-500/25 group-hover:scale-105 transition-transform flex items-center justify-center">
               <div className="w-full h-full bg-white dark:bg-navy-950 rounded-[10px] flex items-center justify-center overflow-hidden">
-                <img src="/logo.svg" alt="Digital Saathi" className="w-8 h-8" />
+                <img src="/logo.svg" alt="Digital Saathi Logo" className="w-7 h-7" />
               </div>
             </div>
-            <div className="flex flex-col">
-              <div className="flex items-center gap-1.5">
-                <span className="font-heading font-extrabold text-lg tracking-tight gradient-text-blue">
-                  Digital Saathi
-                </span>
-                <span className="hidden sm:inline-block px-1.5 py-0.5 rounded text-[10px] font-bold bg-brand-100 dark:bg-brand-900/50 text-brand-700 dark:text-brand-300">
-                  DLASC
-                </span>
-              </div>
-              <span className="text-[10px] text-slate-500 dark:text-slate-400 font-medium tracking-wide">
-                Digital Literacy & Support Cell
+            <div className="flex items-center gap-2">
+              <span className="font-heading font-extrabold text-xl tracking-tight gradient-text-blue whitespace-nowrap">
+                Digital Saathi
+              </span>
+              <span className="hidden md:inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-brand-100 dark:bg-brand-900/50 text-brand-700 dark:text-brand-300 border border-brand-200 dark:border-brand-800">
+                DLASC Cell
               </span>
             </div>
           </Link>

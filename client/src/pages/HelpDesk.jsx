@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { Link } from 'react-router-dom';
 import {
   HelpCircle, Send, CheckCircle2, AlertCircle, Clock,
   Upload, FileText, X, ArrowRight, ShieldCheck, UserCheck
@@ -282,13 +283,13 @@ export const HelpDesk = () => {
             </div>
 
             <div className="space-y-3 max-h-[500px] overflow-y-auto pr-1">
-              {helpRequests.map((req) => (
+              {helpRequests.map((req, idx) => (
                 <div
-                  key={req.id}
+                  key={req.id || req.req_id || idx}
                   className="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 space-y-2 text-xs"
                 >
                   <div className="flex items-center justify-between">
-                    <span className="font-mono font-bold text-brand-600 dark:text-brand-400">{req.id}</span>
+                    <span className="font-mono font-bold text-brand-600 dark:text-brand-400">{req.id || req.req_id}</span>
                     <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${
                       req.status === 'Resolved'
                         ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300'
@@ -308,14 +309,14 @@ export const HelpDesk = () => {
                     {req.message}
                   </p>
 
-                  {req.responseNote ? (
+                  {(req.responseNote || req.response_note) ? (
                     <div className="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200/80 dark:border-slate-700 text-[11px] space-y-1">
                       <div className="font-bold text-brand-600 dark:text-brand-400 flex items-center gap-1">
                         <UserCheck className="w-3.5 h-3.5" />
-                        <span>Assigned: {req.assignedTo || 'Volunteer Lead'}</span>
+                        <span>Assigned: {req.assignedTo || req.assigned_to || 'Volunteer Lead'}</span>
                       </div>
                       <p className="text-slate-700 dark:text-slate-300">
-                        {req.responseNote}
+                        {req.responseNote || req.response_note}
                       </p>
                     </div>
                   ) : (
