@@ -1,11 +1,37 @@
 import React, { useState } from 'react';
+import { Link } from 'react-router-dom';
 import {
   ShieldCheck, CheckCircle2, AlertTriangle, FileText,
-  BookOpen, Lock, Terminal, ArrowRight, Laptop, Award
+  BookOpen, Lock, Terminal, ArrowRight, Laptop, Award,
+  Play, RotateCcw, ExternalLink
 } from 'lucide-react';
 
 export const TechPreview = () => {
   const [activeTab, setActiveTab] = useState('lms');
+  const [codeLang, setCodeLang] = useState('python');
+  const [isCodeRunning, setIsCodeRunning] = useState(false);
+  const [codeOutput, setCodeOutput] = useState('Hello, Digital Saathi! Welcome Amanpreet Singh.');
+
+  const handleRunPreviewCode = (lang = codeLang) => {
+    setIsCodeRunning(true);
+    setTimeout(() => {
+      setIsCodeRunning(false);
+      if (lang === 'python') {
+        setCodeOutput('Hello, Digital Saathi! Welcome Amanpreet Singh.\n[Process completed in 0.04s - Python 3.12]');
+      } else {
+        setCodeOutput('Hello Amanpreet Singh! Welcome to Semester 1.\n[GCC C17: Compilation successful - Exit 0]');
+      }
+    }, 350);
+  };
+
+  const handleSwitchLang = (lang) => {
+    setCodeLang(lang);
+    if (lang === 'python') {
+      setCodeOutput('Hello, Digital Saathi! Welcome Amanpreet Singh.');
+    } else {
+      setCodeOutput('Hello Amanpreet Singh! Welcome to Semester 1.');
+    }
+  };
 
   return (
     <div className="relative mx-auto max-w-lg lg:max-w-none w-full">
@@ -223,35 +249,96 @@ export const TechPreview = () => {
 
           {/* TAB 4: Coding Sandbox */}
           {activeTab === 'coding' && (
-            <div className="space-y-4 animate-fade-in">
-              <div className="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800">
+            <div className="space-y-3.5 animate-fade-in">
+              <div className="flex items-center justify-between pb-2.5 border-b border-slate-100 dark:border-slate-800">
                 <div className="flex items-center gap-2">
                   <div className="w-8 h-8 rounded-lg bg-amber-100 dark:bg-amber-900/50 flex items-center justify-center text-amber-600 dark:text-amber-400">
                     <Terminal className="w-4 h-4" />
                   </div>
                   <div>
-                    <div className="text-xs font-bold text-slate-800 dark:text-slate-100">Zero-Install Python/C Starter</div>
-                    <div className="text-[10px] text-slate-500">Runs directly on your smartphone browser</div>
+                    <div className="text-xs font-bold text-slate-800 dark:text-slate-100">Live Browser Code Sandbox</div>
+                    <div className="text-[10px] text-slate-500">Zero-install Python & C compiler</div>
                   </div>
                 </div>
-                <span className="badge-pill bg-amber-100 dark:bg-amber-950/60 text-amber-700 dark:text-amber-300">
-                  Python 3.12
-                </span>
-              </div>
 
-              <div className="rounded-xl bg-slate-900 p-3 font-mono text-[11px] text-slate-300 space-y-1">
-                <div className="text-slate-500"># First college coding script</div>
-                <div><span className="text-cyan-400">student_name</span> = <span className="text-amber-300">"Amanpreet Singh"</span></div>
-                <div><span className="text-purple-400">print</span>(<span className="text-emerald-400">f"Hello, Digital Saathi! Welcome {student_name}."</span>)</div>
-                <div className="pt-2 border-t border-slate-800 text-emerald-400 flex items-center gap-1.5">
-                  <ArrowRight className="w-3 h-3" />
-                  <span>Output: Hello, Digital Saathi! Welcome Amanpreet Singh.</span>
+                <div className="flex items-center gap-1.5">
+                  <div className="flex bg-slate-100 dark:bg-slate-800 p-0.5 rounded-lg text-[10px] font-bold">
+                    <button
+                      onClick={() => handleSwitchLang('python')}
+                      className={`px-2 py-0.5 rounded-md transition-colors ${
+                        codeLang === 'python'
+                          ? 'bg-amber-500 text-white shadow-xs'
+                          : 'text-slate-600 dark:text-slate-400'
+                      }`}
+                    >
+                      Python
+                    </button>
+                    <button
+                      onClick={() => handleSwitchLang('c')}
+                      className={`px-2 py-0.5 rounded-md transition-colors ${
+                        codeLang === 'c'
+                          ? 'bg-blue-600 text-white shadow-xs'
+                          : 'text-slate-600 dark:text-slate-400'
+                      }`}
+                    >
+                      C Lang
+                    </button>
+                  </div>
+
+                  <button
+                    onClick={() => handleRunPreviewCode()}
+                    disabled={isCodeRunning}
+                    className="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] font-bold flex items-center gap-1 shadow-xs active:scale-95 transition-all disabled:opacity-50"
+                  >
+                    <Play className="w-3 h-3 fill-white" />
+                    <span>{isCodeRunning ? 'Running...' : 'Run'}</span>
+                  </button>
                 </div>
               </div>
 
-              <div className="flex items-center justify-between text-xs text-slate-500">
-                <span>Free platforms: Programiz • Replit • Colab</span>
-                <span className="text-brand-600 dark:text-brand-400 font-semibold">100% Free</span>
+              {/* Code Snippet Box */}
+              <div className="rounded-xl bg-slate-900 p-3 font-mono text-[11px] text-slate-300 space-y-1 shadow-inner border border-slate-800">
+                {codeLang === 'python' ? (
+                  <>
+                    <div className="text-slate-500"># First college Python script</div>
+                    <div><span className="text-cyan-400">student_name</span> = <span className="text-amber-300">"Amanpreet Singh"</span></div>
+                    <div><span className="text-purple-400">print</span>(<span className="text-emerald-400">f"Hello, Digital Saathi! Welcome {'{student_name}'}."</span>)</div>
+                  </>
+                ) : (
+                  <>
+                    <div className="text-slate-500">// First college C program</div>
+                    <div><span className="text-purple-400">#include</span> <span className="text-amber-300">&lt;stdio.h&gt;</span></div>
+                    <div><span className="text-cyan-400">int</span> <span className="text-blue-400">main</span>() {'{'}</div>
+                    <div className="pl-3"><span className="text-purple-400">printf</span>(<span className="text-emerald-400">"Hello Amanpreet Singh! Welcome to Semester 1.\n"</span>);</div>
+                    <div className="pl-3"><span className="text-purple-400">return</span> <span className="text-amber-300">0</span>;</div>
+                    <div>{'}'}</div>
+                  </>
+                )}
+
+                {/* Console Output Block */}
+                <div className="pt-2 mt-2 border-t border-slate-800">
+                  <div className="text-[10px] text-slate-400 font-mono flex items-center gap-1.5 pb-1">
+                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+                    <span>Console Output:</span>
+                  </div>
+                  <div className="text-emerald-400 text-[11px] font-mono whitespace-pre-line leading-relaxed bg-black/40 p-1.5 rounded">
+                    {codeOutput}
+                  </div>
+                </div>
+              </div>
+
+              {/* Sandbox Footer Links */}
+              <div className="flex items-center justify-between text-xs pt-1">
+                <span className="text-[11px] text-slate-500 dark:text-slate-400">
+                  Free mobile compilers: Programiz • Replit • Colab
+                </span>
+                <Link
+                  to="/coding"
+                  className="inline-flex items-center gap-1 text-[11px] font-bold text-amber-600 dark:text-amber-400 hover:text-amber-700 dark:hover:text-amber-300"
+                >
+                  <span>Open Full Sandbox</span>
+                  <ArrowRight className="w-3 h-3" />
+                </Link>
               </div>
             </div>
           )}
@@ -273,3 +360,4 @@ export const TechPreview = () => {
     </div>
   );
 };
+
