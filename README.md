@@ -136,8 +136,8 @@ npm run dev
 ```
 
 - **Frontend Client**: `http://localhost:5173`
-- **Backend REST API**: `http://localhost:5000`
-- **API Health Check**: `http://localhost:5000/api/health`
+- **Backend REST API**: `http://localhost:5001`
+- **API Health Check**: `http://localhost:5001/api/health`
 
 ### 4. One-Click Demo Credentials
 When testing authentication on `http://localhost:5173/login`:

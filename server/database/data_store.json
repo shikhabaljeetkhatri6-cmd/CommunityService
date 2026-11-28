@@ -46,6 +46,13 @@
       "module_id": "g13",
       "status": "completed",
       "completion_date": "2026-10-21T16:00:00Z"
+    },
+    {
+      "progress_id": "prog_1794748457483",
+      "user_id": "guest",
+      "module_id": "g1",
+      "status": "completed",
+      "completion_date": "2026-11-15T13:14:17.483Z"
     }
   ],
   "quiz_results": [
@@ -75,6 +82,15 @@
       "total_questions": 5,
       "percentage": 80,
       "completed_at": "2026-10-23T11:20:00Z"
+    },
+    {
+      "result_id": "res_1794541740857",
+      "user_id": "guest",
+      "category_id": "portal-lms",
+      "score": 1,
+      "total_questions": 5,
+      "percentage": 20,
+      "completed_at": "2026-11-13T03:49:00.857Z"
     }
   ],
   "help_requests": [
